@@ -77,7 +77,9 @@ function render(){
  const controls=el('div','count');
  const change=delta=>{if(sync()){render();return}state.counts[x.id]=safe(n+delta);save();render()};
  const down=btn('−','Remove '+x.step+' '+(x.unit||'from '+x.name),()=>change(-x.step));
- const up=btn('+','Add '+x.step+' '+(x.unit||'to '+x.name),()=>change(x.step));
+ const firstTarget={steps:6000,situps:15,chair:15};
+ const increment=n===0?(firstTarget[x.id]||x.step):x.step;
+ const up=btn('+','Add '+increment+' '+(x.unit||'to '+x.name),()=>change(increment));
  down.disabled=state.closed||n===0;up.disabled=state.closed||n>=100000;
  const count=el('span','count-value',n.toLocaleString()+' ');
  const units=x.countLabel||(x.unit==='steps'?['step','steps']:['rep','reps']);
