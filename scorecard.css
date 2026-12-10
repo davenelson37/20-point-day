@@ -1,0 +1,62 @@
+:root{
+  --navy:#101e31;--ink:#17283b;--deep:#0b1728;--paper:#f6f8fa;--sheet:#fff;
+  --line:#d3dce4;--muted:#4e5e6e;--brass:#b89d70;--light:#f8efdf;
+  --serif:Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+@supports (font:-apple-system-body){html{font:-apple-system-body}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.5 var(--sans)}
+main{width:min(100%,740px);margin:auto;padding:clamp(0px,4vw,36px) clamp(14px,4vw,26px) 36px}
+h1,h2,p{margin:0}
+.title-end{white-space:nowrap}
+.closing-note{
+  margin-top:20px;padding:clamp(26px,6vw,45px) clamp(18px,5vw,40px);position:relative;
+  text-align:center;color:var(--light);border-top:2px solid var(--brass);
+  background:radial-gradient(ellipse at 50% 0%,#273f56 0%,transparent 75%),var(--deep);
+}
+.closing-note::before{content:"";position:absolute;inset:7px;border:1px solid #e1cba744;pointer-events:none}
+.closing-note blockquote{max-width:37rem;margin:0 auto}
+.closing-note blockquote::before{content:"";display:block;width:28px;height:1px;background:var(--brass);margin:0 auto 13px}
+.closing-note p{font:normal clamp(1.12rem,4vw,1.65rem)/1.45 var(--serif);overflow-wrap:anywhere}
+.closing-note .credit{margin-top:10px;color:#e5d0ad;font:650 .875rem/1.4 var(--sans);letter-spacing:.035em}
+.ledger+.ledger{margin-top:clamp(24px,4.5vw,38px)}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding:0 0 9px}
+.heading h2{font:normal clamp(1.6rem,4.5vw,2.15rem)/1.15 var(--serif);letter-spacing:-.028em;overflow-wrap:anywhere;min-width:0}
+.list{margin-top:6px}
+.row{display:flex;align-items:center;gap:12px;padding:14px 12px;background:var(--sheet);border-bottom:1px solid var(--line);min-width:0}
+.row.done{background:#ebf2f7;box-shadow:inset 3px 0 #8da9c0}
+.name{flex:1;min-width:0}
+.name strong{display:block;overflow-wrap:anywhere}
+.name small{display:block;font-size:.875rem;color:var(--muted);overflow-wrap:anywhere}
+.count{display:flex;align-items:center;gap:5px}
+.count-value{min-width:54px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.count-value small{display:block;font-size:.875rem;font-weight:400;line-height:1.2;color:var(--muted)}
+button,input{font:inherit}
+button{cursor:pointer;min-height:44px;max-width:100%;padding:8px 14px;border:1px solid #9babb9;border-radius:2px;background:linear-gradient(155deg,#fff,#f2f5f8);box-shadow:inset 0 0 0 2px #fff;color:var(--ink);font-weight:650;overflow-wrap:anywhere}
+button:disabled{opacity:.54;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #126f91;outline-offset:3px}
+.ctl{min-width:44px;padding:6px 9px}
+.form{padding:15px;border:1px solid var(--line);background:var(--sheet);margin:9px 0;overflow-wrap:anywhere}
+.form p,.field{margin:9px 0}
+.field{display:grid;gap:5px;min-width:0}
+.field input{width:100%;min-width:0;min-height:44px;border:1px solid #9babb9;border-radius:3px;padding:7px 9px;color:var(--ink);background:#fff}
+.choices{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}
+.form button[aria-pressed=true]{background:var(--navy);color:#c1d6e5;border-color:var(--navy);box-shadow:inset 0 0 0 2px #c1d6e54d}
+.empty,.foot{color:var(--muted);overflow-wrap:anywhere}
+.empty{padding:10px 0 0}.foot{margin-top:28px;padding-top:13px;border-top:1px solid var(--line);font-size:.875rem}
+.notice{background:#fff2cb;padding:10px;margin-top:12px}
+[hidden]{display:none!important}
+@media(max-width:40em){
+  .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(44px,auto);gap:9px;padding:12px}
+  .row .name,.row .count{grid-column:1/-1}
+  .count{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:7px}
+  .count .ctl{min-height:48px;font-size:1.1rem}
+  .count-value{min-width:0}
+  .row>.ctl:first-of-type{justify-self:start}
+}
+
+
+.name .rule-detail{margin-top:2px}
+
+.closing-note blockquote p{font-size:clamp(1.08rem,2.6vw,1.38rem)}
+.closing-note .closing-motto{max-width:32rem;margin:16px auto 0;padding-top:12px;border-top:1px solid #e1cba744;font:400 .875rem/1.55 var(--sans);color:#ead9b7}

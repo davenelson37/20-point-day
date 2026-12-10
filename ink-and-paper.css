@@ -1,0 +1,105 @@
+/* A continuous ink-blue cover opens onto unframed paper. */
+.ink-preview{--paper:#fcfbf8;--cover-white:#f7f0e4;--cover-blue:#d1e1eb;background:var(--paper)}
+.ink-folio{width:100%;max-width:none;padding:0}
+.cover-inner,.paper-leaf{
+  max-width:64rem;margin:0 auto;padding-inline:clamp(18px,6vw,64px)
+}
+.ink-cover{
+  color:var(--cover-white);isolation:isolate;position:relative;
+  background:
+    radial-gradient(ellipse at 65% 100%,#42698584 0%,transparent 70%),
+    radial-gradient(ellipse at 95% 20%,#38597875 0%,transparent 53%),
+    linear-gradient(142deg,#091425 6%,#142843 51%,#172d47 80%,#263d53 100%);
+}
+.ink-cover::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.20;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='135' height='135'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.74' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+}
+.ink-cover .masthead{
+  color:var(--cover-white);padding-top:clamp(21px,5vw,57px);
+  border-bottom-color:#b8cee43b;
+}
+.ink-cover .masthead img{filter:none}
+.ink-cover .wordmark-name em{font-weight:normal}
+.ink-cover .masthead sup{color:#dfcba5}
+.ink-cover .day-date{color:var(--cover-blue)}
+.ink-cover .scorecard{padding:clamp(29px,5vw,59px) 0 clamp(40px,6vw,70px)}
+.ink-cover .face{
+  background:radial-gradient(ellipse at 27% 19%,#2b4b62 0%,#172f48 34%,#0f2136 71%,#0b182a 100%);
+  box-shadow:inset 0 0 0 1px #9bb5c689,inset 0 0 0 4px #0d2033,inset 0 0 0 5px #849fa760,0 17px 36px #040d1a38;
+}
+.ink-cover .outer{stroke:#a1bbd0;stroke-opacity:.52}
+.ink-cover .track-ring{stroke:#9bb5c6;stroke-opacity:.30}
+.ink-cover .inner{stroke:#a5bcca;stroke-opacity:.32}
+.ink-cover .face-label,.ink-cover .denominator{color:#d5e1e8}
+.ink-cover .tick.on{stroke:#cedde8}
+.ink-cover .is-full .tick.on,.ink-cover .is-closed .tick.on{stroke:#f5d59b}
+.ink-cover .is-full .inner,.ink-cover .is-closed .inner{stroke:#e5c995;stroke-opacity:.65}
+.ink-cover .summary h2{font-style:italic;color:var(--cover-white);letter-spacing:-.048em}
+.ink-cover .summary p:not(.kicker){color:var(--cover-blue)}
+.ink-cover #close:not(:disabled){color:var(--cover-blue);border-color:#a9bed099;background:#0e2136}
+.ink-cover #close:hover{background:#24445b}
+.ink-cover .scorecard.is-full #close{background:linear-gradient(156deg,#f0dcae,#c8a066);color:#241a10;border-color:#e6c992}
+.ink-cover #close:focus-visible{outline-color:#bce0f5}
+.paper-leaf{padding-top:clamp(35px,7vw,74px);padding-bottom:34px}
+.ink-preview .closing-note{border-top-color:#939990}
+.ink-preview .closing-note blockquote p{letter-spacing:-.028em}
+.preview-reference{margin-top:45px;border-top:1px solid var(--rule);padding-top:15px}
+.preview-reference a{color:#334e61;text-underline-offset:.22em}
+@media(max-width:42em){
+  .ink-cover .masthead{padding-top:24px}
+  .ink-cover .scorecard{padding:19px 0 33px;gap:20px}
+  .ink-cover .face{width:min(100%,62vw,310px)}
+  .ink-cover .summary h2{font-size:clamp(1.98rem,7.5vw,3.3rem)}
+}
+
+/* The face is an instrument: its labels share the ticks’ coordinate system. */
+.ink-cover .engraving{
+  text-anchor:middle;-webkit-text-size-adjust:none;text-size-adjust:none;
+}
+.ink-cover .dial-micro{fill:#dce7ef;font-family:var(--sans);font-size:16px}
+.ink-cover .dial-label{font-weight:700;letter-spacing:1.9px}
+.ink-cover .dial-numeral{fill:#f7f0e4;font-family:var(--serif);font-size:96px;font-variant-numeric:lining-nums tabular-nums}
+.dial-announcement{
+  position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+  overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+/* The back cover returns to blue without putting the quote inside a card. */
+.ink-end{
+  margin:0;padding:0;border:0;color:var(--cover-white);isolation:isolate;
+  background:
+    radial-gradient(ellipse at 17% 8%,#41678166,transparent 68%),
+    linear-gradient(157deg,#1c3651 0%,#122840 49%,#0b192d 100%);
+}
+.ink-end::before{
+  content:"";position:absolute;pointer-events:none;inset:5px 0 0;z-index:-1;
+  border:0;border-top:1px solid #afc6d23b;
+}
+.closing-inner{
+  max-width:64rem;margin-inline:auto;
+  padding:clamp(45px,9vw,105px) clamp(20px,7vw,90px) clamp(25px,5vw,53px);
+}
+.ink-preview .paper-leaf{padding-bottom:clamp(45px,8vw,92px)}
+.ink-end .pull-quote,.ink-end .closing-motto,.ink-end .preview-reference{max-width:43rem;margin-inline:auto}
+.ink-end .pull-quote blockquote p{
+  font-size:clamp(1.48rem,4.15vw,2.85rem);line-height:1.27;
+  color:#fbf2e6;
+}
+.ink-end .credit{color:#fbf2e6;margin-top:25px}
+.ink-end .quote-signature{color:#dfbe8a;margin-top:12px}
+.ink-end .closing-motto{color:#d3e1eb;margin-top:24px}
+.ink-end .preview-reference{margin-top:34px;border-color:#b4cadd4d}
+.ink-end .preview-reference a{color:#d5e5f3}
+.ink-end .preview-reference a:focus-visible{outline-color:#bce0f5}
+
+/* A fixed printer’s seal, not a second score or control. */
+.closing-emblem{
+  display:block;width:clamp(61px,10vw,77px);height:auto;
+  margin:clamp(32px,6vw,49px) auto 0;color:#e3c38e;
+  -webkit-text-size-adjust:none;text-size-adjust:none;
+}
+.closing-emblem-ring{fill:none;stroke:currentColor;stroke-width:.65;opacity:.78}
+.closing-emblem-ticks{stroke:currentColor;stroke-width:1.12;stroke-linecap:round}
+.closing-emblem-ticks line:nth-child(5n+1){stroke-width:1.53}
+.closing-emblem-number{fill:currentColor;font:400 34px var(--serif);letter-spacing:-2px}
+.ink-end .preview-reference{margin-top:22px;text-align:center;border:0;padding-top:0}
